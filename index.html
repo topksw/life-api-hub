@@ -593,7 +593,7 @@ footer{max-width:none;margin:0;padding:19px 0 28px;color:var(--muted);font-size:
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const GW = 'https://n8n.aitestbed.kr/webhook/apihub';
+const GW = 'https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clean = s => String(s ?? '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
@@ -966,7 +966,7 @@ async function travelAnswer(q) {
   const places = Object.keys(cs).map(cname); return head + '\n' + (places.length ? places.join(', ') + '에 다녀왔어요. 여행은 ' + list.length + '번이에요.\n' : '') + sorted.slice(0, 8).map(line).join('\n') + (sorted.length > 8 ? '\n…외 ' + (sorted.length - 8) + '건' : '');
 }
 // ---------- AI 비서 ----------
-const AIGW = 'https://n8n.aitestbed.kr/webhook/apihub-ai';
+const AIGW = 'https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-ai';
 const AIQ = ['작년 여름에 어디 갔지?', '가장 많이 간 나라는?', '마지막 여행은 언제였어?', '오늘 우산 챙겨야 해?', '지금 강남역 붐벼?', '서울에서 지금 제일 붐비는 곳은?', '타이레놀 먹을 때 주의할 점', '김밥 한 줄 칼로리는?', '인천공항 1터미널 출국장 붐벼?', '북한산 높이랑 가는 방법', '근처 점심 맛집 추천', '서울역에서 강남역 가는 법', '근처 다이소에 우산 있어?', '다이소 건전지 어디가 제일 가까워?', '이번 주말 공연 뭐 있어?', '이번 주말 뮤지컬 뭐 해?', '이번 주말 전국 축제 뭐 있어?', '제주 숙소 찾아줘', '근처 캠핑장 찾아줘', '부산 걷기길 알려줘', '서울에서 부산 열차 운행 참고자료 보여줘', '영동선 휴게소 테마 알려줘', '제주 반려동물 여행지 찾아줘', '부산 무장애 여행 상세 안내해줘', '제주 해수욕장과 지역예보 알려줘'];
 function addMsg(cls, text, small) { const c = $('#chat'); const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; if (small) { const sm = document.createElement('small'); sm.textContent = small; d.appendChild(sm); } c.appendChild(d); c.scrollTop = c.scrollHeight; return d; }
 async function askAI(q) {
@@ -987,7 +987,7 @@ function initAI() {
 }
 
 // ---------- 문화·공연 (서울 문화행사 · 서울 열린데이터광장) ----------
-const CUGW = 'https://n8n.aitestbed.kr/webhook/apihub-culture';
+const CUGW = 'https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-culture';
 const CU_GENRES = [['', '전체'], ['콘서트', '콘서트'], ['연극', '연극'], ['뮤지컬/오페라', '뮤지컬·오페라'], ['클래식', '클래식'], ['무용', '무용'], ['서커스/마술', '서커스·마술'], ['국악', '국악'], ['독주/독창회', '독주·독창회'], ['전시/미술', '전시·미술'], ['영화', '영화'], ['교육/체험', '교육·체험'], ['축제', '축제'], ['기타', '기타']];
 let cuGenre = '', cuRows = [];
 const cuToday = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
@@ -1094,7 +1094,7 @@ function initCulture() {
 
 
 // ---------- 여행 확장: 키 없는 travel2 게이트웨이 ----------
-const T2BASE='https://n8n.aitestbed.kr/webhook/apihub-travel2';
+const T2BASE='https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-travel2';
 const T2ROUTES=[['0010','경부선'],['0100','남해선'],['0122','광주대구선'],['0450','중부내륙선'],['0500','영동선'],['0550','중앙선'],['0650','동해선'],['0150','서해안선'],['0300','서산영덕선'],['0121','무안광주선'],['0600','서울양양선'],['0250','논산천안선·호남선'],['0351','통영대전선'],['0400','평택제천선'],['0140','밀양울산선'],['0652','울산포항선'],['0270','순천완주선']];
 const T2REG=[['11','서울'],['26','부산'],['27','대구'],['28','인천'],['30','대전'],['31','울산'],['36','세종'],['41','경기'],['51','강원'],['43','충북'],['44','충남'],['52','전북'],['12','전남·광주'],['47','경북'],['48','경남'],['50','제주']];
 const t2e=v=>esc(String(v==null?'':v));
@@ -1143,7 +1143,7 @@ async function ipGenerate(){if(!ipDResetAllowed())return;const start=$('#ipdate'
 function ipInit(){ipWhere();$('#ippetregion').innerHTML='<option value="">조회 시도 선택</option>'+t2opts(T2REG);const match=T2REG.find(r=>String(pos.name).includes(r[1].split('·')[0]));if(match)$('#ippetregion').value=match[0];const regionVisibility=()=>{$('#ippetregionlabel').hidden=$('#ipmode').value!=='pet';};$('#ipmode').onchange=regionVisibility;regionVisibility();const now=new Date();$('#ipdate').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');$('#ipgo').onclick=ipGenerate;$('#ipcopy').onclick=async()=>{try{await navigator.clipboard.writeText(ipText());$('#ipstatus').textContent='일정 텍스트를 복사했어요.';}catch(e){$('#ipstatus').textContent='복사 권한이 없어요. 일정 내용을 직접 선택해 복사하세요.';}};$('#ipclear').onclick=()=>{if(!ipDResetAllowed())return;try{localStorage.removeItem(IPKEY);++IPSEQ;IPPLAN=null;ipDClearDraft();$('#ipgo').disabled=false;ipRender();$('#ipstatus').textContent='저장 일정과 당일 체크·메모를 지웠어요.';}catch(e){$('#ipstatus').textContent='저장 삭제 실패: 기존 일정과 당일 기록을 유지했습니다.';}};try{const raw=localStorage.getItem(IPKEY);if(raw){if(raw.length>1000000)throw Error('저장 크기 초과');const p=JSON.parse(raw);if(p.version!==1||!p.conditions?.origin||![1,2,3].includes(p.conditions.days)||![2,3].includes(p.conditions.pace)||!['general','pet','access'].includes(p.conditions.mode)||!Array.isArray(p.days)||p.days.length>3||!Array.isArray(p.stays)||!Array.isArray(p.sources)||!Array.isArray(p.notes))throw Error('저장 형식 오류');if(p.dayProgress!==undefined){p.dayProgress=ipDValidate(p.dayProgress);if(Object.keys(p.dayProgress).some(date=>!p.days.some(d=>d.date===date)))throw Error('당일 기록 날짜 오류');}if(p.notebook!==undefined)p.notebook=ipNValidate(p.notebook);IPPLAN=p;ipRender();$('#ipstatus').textContent='저장된 초안을 복원했어요. 생성시각과 기준위치를 확인하세요.';}}catch(e){IPPLAN=null;$('#ipout').textContent='';$('#ipstatus').textContent='저장 일정 복원 실패. 새 초안을 생성해 주세요.';}}
 
 // ---------- 여행: 캠핑 · 숙박 · 걷기길 (한국관광공사) ----------
-const TRG = 'https://n8n.aitestbed.kr/webhook/apihub-travel';
+const TRG = 'https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-travel';
 async function trApi(params) {
   const u = new URL(TRG);
   Object.entries(params).forEach(([k, v]) => { if (v !== '' && v != null) u.searchParams.set(k, v); });
@@ -1282,7 +1282,7 @@ function initTravel() {
 }
 
 // ---------- 쇼핑: 다이소 재고 (비공식 · 다이소 파인더 중계) ----------
-const DS = 'https://n8n.aitestbed.kr/webhook/apihub-daiso';
+const DS = 'https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-daiso';
 let DSTORE = null, DSLIST = [], DSPROD = [];
 try { DSTORE = JSON.parse(localStorage.getItem('apihub-daiso') || 'null'); } catch (e) {}
 async function ds(params) {
@@ -1427,7 +1427,7 @@ const LOADED = {};
 
 
 // Life APIs: 참가격 price survey + 정수장 water quality (read-only display; no judgments).
-const LFAPI='https://n8n.aitestbed.kr/webhook/apihub-life';
+const LFAPI='https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-life';
 const LFSIDO=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
 let LFP={good:null,seq:0,sido:'',inited:false},LFW={seq:0,inited:false};
 async function lfFetch(qs){
@@ -1527,7 +1527,7 @@ async function lfQuality(fac){
 
 
 // Seoul live city data (121 hotspots). Read-only display; only the last selected place name is stored.
-const SLAPI='https://n8n.aitestbed.kr/webhook/apihub-seoul';
+const SLAPI='https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-seoul';
 const SLKEY='life-api-hub-seoul-v1';
 const SLLV={'여유':0,'보통':1,'약간 붐빔':2,'붐빔':3};
 let SL={rows:[],cat:'전체',sel:null,seq:0,dseq:0,timer:null,inited:false,ts:0};
@@ -1736,7 +1736,7 @@ function skyRender(){
 }
 
 // Crypto quotes (Upbit/Bithumb public data). Read-only; no keys, no trading.
-const MKAPI='https://n8n.aitestbed.kr/webhook/apihub-market';
+const MKAPI='https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-market';
 const MKWKEY='life-api-hub-market-watch-v1';
 const MKCAUT={PRICE_FLUCTUATIONS:'가격 급등락',TRADING_VOLUME_SOARING:'거래량 급증',DEPOSIT_AMOUNT_SOARING:'입금량 급증',GLOBAL_PRICE_DIFFERENCES:'해외 가격 차이',CONCENTRATION_OF_SMALL_ACCOUNTS:'소수 계정 집중'};
 const MKUNIT={days:'일봉',m240:'4시간봉',m60:'1시간봉',weeks:'주봉'};
@@ -2123,7 +2123,7 @@ const ipNPrevGenerate=ipGenerate;ipGenerate=async function(){const h=$('#ipnoteb
 
 
 // Real road route (Kakao Mobility navi, car). Real-time only: results stay in memory, are never saved/exported.
-const RTAPI='https://n8n.aitestbed.kr/webhook/apihub-route';
+const RTAPI='https://n8n-production-07cd4ea0.up.railway.app/webhook/apihub-route';
 let RT={res:null,busy:false,seq:0,layer:null,day:'0',prio:'RECOMMEND',msg:''};
 function rtFmtT(s){const m=Math.max(1,Math.round(s/60));return m>=60?Math.floor(m/60)+'시간 '+(m%60?m%60+'분':''):m+'분';}
 function rtFmtD(m){return m>=1000?(m/1000).toFixed(1)+'km':Math.round(m)+'m';}
